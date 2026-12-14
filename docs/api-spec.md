@@ -1,6 +1,6 @@
 # Especificación API REST — Urukais Redes
 
-**Versión:** `/api/v1` · **Estado:** contrato propuesto para implementación. MVP: creadores individuales, sólo lectura, YouTube + Instagram profesional, métricas básicas.
+**Versión:** `/api/v1` · **Estado:** implementación parcial. Auth, YouTube OAuth, integraciones list y dashboard de lectura están implementados; Instagram, sync manual y audit-log API siguen pendientes. MVP: creadores individuales, sólo lectura, YouTube + Instagram profesional, métricas básicas.
 
 ## Reglas comunes
 
@@ -40,23 +40,19 @@ Respuesta `200`: `{ "id", "email", "fullName", "createdAt" }`.
 
 ## Integraciones OAuth
 
-`provider` sólo admite `youtube` e `instagram`; validar enum antes de crear estado/redirección. Redirect URI fija registrada, nunca construida a partir de input arbitrario.
+En la implementación actual sólo `youtube` está habilitado; `instagram` devuelve `400` hasta que exista su adaptador. La redirect URI de Google se configura fija en `GOOGLE_REDIRECT_URI`, nunca se construye desde input del cliente.
 
 ### `GET /integrations/:provider/connect`
 
-Autenticado. Genera `state` aleatorio, de un solo uso y con TTL 10 minutos, guardado del lado servidor en Redis (usuario, proveedor, redirect intent permitido, PKCE/verifier si aplica). Redirige a la URL de autorización configurada. No poner secretos ni tokens en URL. Google y Meta pueden tener flujos/scopes distintos: adaptadores respectivos construyen la URL.
+Autenticado. Para YouTube genera un `state` aleatorio de un solo uso con TTL de 10 minutos, almacena usuario y PKCE verifier en Redis, y redirige con PKCE S256 a Google solicitando únicamente `https://www.googleapis.com/auth/youtube.readonly` y acceso offline. No se incluyen secretos ni tokens en la URL.
 
-Respuestas: `302` a proveedor; `400` para provider no admitido; `429` para límite; error interno genérico si configuración ausente.
+Respuestas: `302` a Google; `400` para proveedor no habilitado; `503` si faltan credenciales de configuración.
 
 ### `GET /integrations/:provider/callback`
 
-Pública según el mecanismo de callback, pero el `state` debe resolver una transacción de conexión de usuario autenticado creada previamente. Consumir estado de Redis atómicamente una sola vez; validar proveedor, expiración y usuario; gestionar `error` de consentimiento del proveedor; intercambiar código server-to-server.
+Público. Consume `state` de Redis de forma atómica y de un solo uso, valida la transacción, intercambia el código con PKCE, consulta el canal autenticado y guarda tokens cifrados. La primera captura de estadísticas y hasta cinco vídeos se intenta inmediatamente; si falla la sincronización, se conserva la conexión y se registra el error. La identidad social ya vinculada a otra persona no se reasigna.
 
-Tras intercambio: consultar identidad permitida, verificarla, cifrar tokens, registrar scopes realmente concedidos y upsert de la conexión de acuerdo con la unicidad acordada. No aceptar `user_id` del callback. La primera sincronización debería ser una operación acotada; si falla, conservar conexión en estado recuperable y comunicar el error sin filtrar datos sensibles.
-
-Callback redirige a una ruta web fija (`/settings/connections?result=...`) con código de resultado opaco/no sensible. Nunca incluir access/refresh token o datos privados en query.
-
-Errores: `state_invalid`, `state_expired`, `provider_denied`, `provider_unavailable`, `scope_missing`, `account_not_eligible`, `account_already_linked`. Registrar sólo acción/código normalizado.
+Redirige a la raíz configurada en `APP_BASE_URL` con `connection=youtube_connected` y un ID interno de cuenta. Nunca incluye tokens ni el código OAuth en la URL de retorno.
 
 ### `GET /integrations`
 

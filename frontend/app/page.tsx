@@ -145,7 +145,7 @@ export default function Home() {
         </div>
       </section>
 
-      {notice && <div className="modal-backdrop" onClick={() => setNotice(false)}><div className="notice-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setNotice(false)}>×</button><div className="modal-mark"><img src={`${basePath}/branding/mark.webp`} alt=""/></div><span className="modal-kicker">EN CONSTRUCCIÓN</span><h2>Conexiones sociales, pronto.</h2><p>Esta vista es una demostración visual. La autorización real de YouTube e Instagram todavía no está activada.</p><button className="primary-button modal-button" onClick={() => setNotice(false)}>Entendido</button></div></div>}
+      {notice && <div className="modal-backdrop" onClick={() => setNotice(false)}><div className="notice-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setNotice(false)}>×</button><div className="modal-mark"><img src={`${basePath}/branding/mark.webp`} alt=""/></div><span className="modal-kicker">EN CONSTRUCCIÓN</span><h2>Conexiones sociales, pronto.</h2><p>Esta vista es una demostración visual. El backend ya admite YouTube OAuth con credenciales configuradas, pero esta demo aún no inicia conexiones. Instagram sigue pendiente.</p><button className="primary-button modal-button" onClick={() => setNotice(false)}>Entendido</button></div></div>}
     </main>
   );
 }
