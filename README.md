@@ -16,7 +16,7 @@ Plataforma para centralizar cuentas sociales, consultar actividad desde un panel
 
 > Panel visual de demostración. Las cifras mostradas en la demo son ficticias; todavía no representan datos de cuentas conectadas.
 
-> **Estado:** backend base y demo visual del frontend implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y conexión real del frontend al backend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
+> **Estado:** backend base y demo visual implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth, health check, OAuth de YouTube y endpoints de lectura del dashboard están implementados; Instagram y la conexión de la UI al backend siguen pendientes. YouTube requiere credenciales OAuth propias y configurar el redirect URI local. No usar credenciales reales hasta revisar los controles de seguridad.
 
 ## Visión
 
@@ -71,7 +71,18 @@ git pull --ff-only origin arena/11281426-urukais-redes
 docker compose up --build -d frontend
 ```
 
-Abre `http://localhost:3000` en el navegador. Para iniciar todo el stack de una vez, usa `docker compose up --build -d`. Los valores del dashboard son ficticios; la UI todavía no está conectada al backend ni a las APIs sociales. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
+Abre `http://localhost:3000` en el navegador. Para iniciar todo el stack de una vez, usa `docker compose up --build -d`. Los valores del dashboard son ficticios; la UI todavía no está conectada al backend.
+
+### Configurar OAuth de YouTube (opcional)
+
+1. Crea un cliente OAuth de tipo aplicación web en Google Cloud y habilita YouTube Data API v3.
+2. Registra exactamente `http://localhost:4000/api/v1/integrations/youtube/callback` como URI de redirección autorizada.
+3. Pega `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en `.env`; si el consentimiento está en modo de pruebas, añade tu cuenta Google como usuario de prueba.
+4. Reinicia el backend: `docker compose up --build -d backend`.
+
+La integración solicita sólo `youtube.readonly`. Instagram sigue pendiente. No compartas `.env`, secretos OAuth, tokens ni URLs de autorización que contengan `state`.
+
+Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usa una herramienta de migraciones y no borres datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
 
 ## Plan de trabajo
 
