@@ -2,7 +2,19 @@
 
 Plataforma para centralizar cuentas sociales, consultar actividad desde un panel unificado y, en fases posteriores, planificar publicaciones y revisar métricas.
 
-> **Estado:** backend base implementado en progreso. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y frontend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
+## Vista previa
+
+<p align="center">
+  <img src="assets/branding/urukais-redes-mark.webp" alt="Símbolo de Urukais Redes" width="112" />
+</p>
+
+<p align="center">
+  <img src="assets/branding/dashboard-hero.webp" alt="Ilustración de Urukais Redes" width="100%" />
+</p>
+
+> Panel visual de demostración. Las cifras mostradas en la demo son ficticias; todavía no representan datos de cuentas conectadas.
+
+> **Estado:** backend base y demo visual del frontend implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y conexión real del frontend al backend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
 
 ## Visión
 
@@ -36,7 +48,7 @@ La disponibilidad exacta de cada métrica depende de scopes concedidos, tipo de 
 - Docker Compose para desarrollo; CI y despliegue se concretan tras validar requisitos.
 - Redis para estado OAuth efímero y límites de tasa; añadir workers/colas sólo cuando el producto incorpore sincronización asíncrona. Kubernetes no forma parte del MVP.
 
-Ver [Arquitectura](docs/architecture.md), [Modelo de datos](docs/data-model.md) y [Contrato API](docs/api-spec.md).
+Ver [Arquitectura](docs/architecture.md), [Modelo de datos](docs/data-model.md), [Contrato API](docs/api-spec.md) y [recursos de marca](docs/brand-assets.md).
 
 ## Desarrollo local (infraestructura inicial)
 
@@ -48,7 +60,16 @@ openssl rand -hex 32
 docker compose up --build -d
 ```
 
-Compose levanta PostgreSQL, Redis y el backend NestJS. Comprueba disponibilidad con `curl http://localhost:4000/api/v1/health`; la respuesta verifica consultas reales a PostgreSQL y Redis. Auth incluye registro/login Argon2id, JWT de acceso, refresh token opaco rotatorio en cookie `HttpOnly` y `GET /api/v1/users/me`. Nginx está preparado para enrutar al futuro frontend/API, pero aún no se incluye en Compose porque el frontend no existe. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
+Compose levanta PostgreSQL, Redis y el backend NestJS. Comprueba disponibilidad con `curl http://localhost:4000/api/v1/health`; la respuesta verifica consultas reales a PostgreSQL y Redis. Auth incluye registro/login Argon2id, JWT de acceso, refresh token opaco rotatorio en cookie `HttpOnly` y `GET /api/v1/users/me`. Nginx está preparado para enrutar al frontend/API, pero aún no se incluye en Compose.
+
+El frontend también se ejecuta en Docker, así que no hace falta instalar Node.js/npm en el host. Si ya tienes el `.env` preparado, basta con:
+
+```sh
+git pull --ff-only origin arena/11281426-urukais-redes
+docker compose up --build -d frontend
+```
+
+Abre `http://localhost:3000` en el navegador. Para iniciar todo el stack de una vez, usa `docker compose up --build -d`. Los valores del dashboard son ficticios; la UI todavía no está conectada al backend ni a las APIs sociales. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
 
 ## Plan de trabajo
 
