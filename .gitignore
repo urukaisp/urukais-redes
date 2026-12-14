@@ -1,0 +1,15 @@
+# Local secrets and developer-specific configuration
+.env
+.env.*
+!.env.example
+
+# Node / build outputs
+node_modules/
+.next/
+dist/
+coverage/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
