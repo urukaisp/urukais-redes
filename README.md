@@ -12,6 +12,8 @@ Plataforma para centralizar cuentas sociales, consultar actividad desde un panel
   <img src="assets/branding/dashboard-hero.webp" alt="Ilustración de Urukais Redes" width="100%" />
 </p>
 
+**Demo en vivo:** [urukaisp.github.io/urukais-redes](https://urukaisp.github.io/urukais-redes/)
+
 > Panel visual de demostración. Las cifras mostradas en la demo son ficticias; todavía no representan datos de cuentas conectadas.
 
 > **Estado:** backend base y demo visual del frontend implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y conexión real del frontend al backend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
