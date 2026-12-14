@@ -36,7 +36,7 @@ La disponibilidad exacta de cada métrica depende de scopes concedidos, tipo de 
 - Docker Compose para desarrollo; CI y despliegue se concretan tras validar requisitos.
 - Redis para estado OAuth efímero y límites de tasa; añadir workers/colas sólo cuando el producto incorpore sincronización asíncrona. Kubernetes no forma parte del MVP.
 
-Ver [Arquitectura](docs/architecture.md), [Modelo de datos](docs/data-model.md) y [Contrato API](docs/api-spec.md).
+Ver [Arquitectura](docs/architecture.md), [Modelo de datos](docs/data-model.md), [Contrato API](docs/api-spec.md) y [recursos de marca](docs/brand-assets.md).
 
 ## Desarrollo local (infraestructura inicial)
 
