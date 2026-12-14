@@ -62,15 +62,14 @@ docker compose up --build -d
 
 Compose levanta PostgreSQL, Redis y el backend NestJS. Comprueba disponibilidad con `curl http://localhost:4000/api/v1/health`; la respuesta verifica consultas reales a PostgreSQL y Redis. Auth incluye registro/login Argon2id, JWT de acceso, refresh token opaco rotatorio en cookie `HttpOnly` y `GET /api/v1/users/me`. Nginx está preparado para enrutar al frontend/API, pero aún no se incluye en Compose.
 
-La demo visual web se ejecuta por separado:
+El frontend también se ejecuta en Docker, así que no hace falta instalar Node.js/npm en el host. Si ya tienes el `.env` preparado, basta con:
 
 ```sh
-cd frontend
-npm ci
-npm run dev
+git pull --ff-only origin arena/11281426-urukais-redes
+docker compose up --build -d frontend
 ```
 
-Abre `http://localhost:3000`. Los valores del dashboard son ficticios; los botones de conexión muestran que OAuth sigue pendiente. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
+Abre `http://localhost:3000` en el navegador. Para iniciar todo el stack de una vez, usa `docker compose up --build -d`. Los valores del dashboard son ficticios; la UI todavía no está conectada al backend ni a las APIs sociales. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
 
 ## Plan de trabajo
 
