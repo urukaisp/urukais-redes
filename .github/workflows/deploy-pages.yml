@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - arena/11281426-urukais-redes
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -42,6 +45,8 @@ jobs:
           path: frontend/out
 
   deploy:
+    # The repository protects the github-pages environment for the main branch only.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
