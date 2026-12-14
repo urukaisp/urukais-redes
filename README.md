@@ -2,7 +2,7 @@
 
 Plataforma para centralizar cuentas sociales, consultar actividad desde un panel unificado y, en fases posteriores, planificar publicaciones y revisar métricas.
 
-> **Estado:** backend base implementado en progreso. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y frontend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
+> **Estado:** backend base y demo visual del frontend implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y conexión real del frontend al backend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
 
 ## Visión
 
@@ -48,7 +48,17 @@ openssl rand -hex 32
 docker compose up --build -d
 ```
 
-Compose levanta PostgreSQL, Redis y el backend NestJS. Comprueba disponibilidad con `curl http://localhost:4000/api/v1/health`; la respuesta verifica consultas reales a PostgreSQL y Redis. Auth incluye registro/login Argon2id, JWT de acceso, refresh token opaco rotatorio en cookie `HttpOnly` y `GET /api/v1/users/me`. Nginx está preparado para enrutar al futuro frontend/API, pero aún no se incluye en Compose porque el frontend no existe. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
+Compose levanta PostgreSQL, Redis y el backend NestJS. Comprueba disponibilidad con `curl http://localhost:4000/api/v1/health`; la respuesta verifica consultas reales a PostgreSQL y Redis. Auth incluye registro/login Argon2id, JWT de acceso, refresh token opaco rotatorio en cookie `HttpOnly` y `GET /api/v1/users/me`. Nginx está preparado para enrutar al frontend/API, pero aún no se incluye en Compose.
+
+La demo visual web se ejecuta por separado:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Abre `http://localhost:3000`. Los valores del dashboard son ficticios; los botones de conexión muestran que OAuth sigue pendiente. Las migraciones de `backend/database/migrations` se ejecutan automáticamente sólo al crear un volumen PostgreSQL vacío; tras modificar el esquema en una base existente, usar una herramienta de migraciones y no borrar datos para reejecutar el init. El valor de ejemplo para la clave de cifrado no es seguro: reemplázalo siempre.
 
 ## Plan de trabajo
 
