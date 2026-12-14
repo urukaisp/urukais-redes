@@ -2,6 +2,18 @@
 
 Plataforma para centralizar cuentas sociales, consultar actividad desde un panel unificado y, en fases posteriores, planificar publicaciones y revisar métricas.
 
+## Vista previa
+
+<p align="center">
+  <img src="assets/branding/urukais-redes-mark.webp" alt="Símbolo de Urukais Redes" width="112" />
+</p>
+
+<p align="center">
+  <img src="assets/branding/dashboard-hero.webp" alt="Ilustración de Urukais Redes" width="100%" />
+</p>
+
+> Panel visual de demostración. Las cifras mostradas en la demo son ficticias; todavía no representan datos de cuentas conectadas.
+
 > **Estado:** backend base y demo visual del frontend implementados. El MVP acordado es para creadores individuales, sólo lectura, con YouTube + cuentas profesionales de Instagram y métricas básicas. Auth inicial y health check están implementados; integraciones OAuth y conexión real del frontend al backend siguen pendientes. No usar credenciales reales hasta implementar y revisar los controles de seguridad.
 
 ## Visión

@@ -28,6 +28,8 @@ function InstagramMark() {
   return <span className="provider-icon instagram"><span /></span>;
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 const navItems = [
   { label: 'Resumen', icon: 'grid' },
   { label: 'Cuentas', icon: 'layers' },
@@ -42,7 +44,7 @@ export default function Home() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand" href="#top" aria-label="Urukais Redes inicio">
-          <img src="/branding/mark.webp" alt="" />
+          <img src={`${basePath}/branding/mark.webp`} alt="" />
           <span>urukais<span className="brand-light"> redes</span></span>
         </a>
         <div className="workspace-switcher">
@@ -107,7 +109,7 @@ export default function Home() {
           ) : (
             <>
               <div className="insight-banner">
-                <img src="/branding/dashboard-hero.webp" alt="" />
+                <img src={`${basePath}/branding/dashboard-hero.webp`} alt="" />
                 <div className="insight-copy"><span className="banner-eyebrow">URUKAIS REDES · TU ESPACIO CREATIVO</span><strong>Todo tu ecosistema, <em>a un vistazo.</em></strong><small>Menos pestañas abiertas. Más foco en lo que estás creando.</small></div>
                 <span className="banner-glow" />
               </div>
@@ -143,7 +145,7 @@ export default function Home() {
         </div>
       </section>
 
-      {notice && <div className="modal-backdrop" onClick={() => setNotice(false)}><div className="notice-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setNotice(false)}>×</button><div className="modal-mark"><img src="/branding/mark.webp" alt=""/></div><span className="modal-kicker">EN CONSTRUCCIÓN</span><h2>Conexiones sociales, pronto.</h2><p>Esta vista es una demostración visual. La autorización real de YouTube e Instagram todavía no está activada.</p><button className="primary-button modal-button" onClick={() => setNotice(false)}>Entendido</button></div></div>}
+      {notice && <div className="modal-backdrop" onClick={() => setNotice(false)}><div className="notice-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setNotice(false)}>×</button><div className="modal-mark"><img src={`${basePath}/branding/mark.webp`} alt=""/></div><span className="modal-kicker">EN CONSTRUCCIÓN</span><h2>Conexiones sociales, pronto.</h2><p>Esta vista es una demostración visual. La autorización real de YouTube e Instagram todavía no está activada.</p><button className="primary-button modal-button" onClick={() => setNotice(false)}>Entendido</button></div></div>}
     </main>
   );
 }
